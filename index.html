@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="A tua rotina diária de equilíbrio: família, espiritualidade, saúde, descanso e negócios.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Minha Rotina — Fely</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--sky:#eaf4fc;--ink:#172536;--muted:#6d7b89;--line:#e5ebf0;--paper:#fff;--green:#198754;--gold:#c69a45}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(145deg,#10243a,#174d78);color:white;padding:26px 20px 24px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#c7e2f8;font-weight:700}.date{font-size:13px;color:#d7e7f4;margin-top:12px}.greeting{font-size:27px;font-weight:750;line-height:1.15;margin:7px 0}.sub{font-size:14px;color:#d7e7f4;line-height:1.5}.progress-card{margin-top:22px;background:#ffffff16;border:1px solid #ffffff25;border-radius:16px;padding:14px}.progress-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}.track{height:9px;background:#ffffff35;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:#a8d9ff;border-radius:20px;transition:width .2s}
+main{max-width:760px;margin:auto;padding:18px 15px}.tabs{display:flex;gap:8px;background:#e9eef3;padding:5px;border-radius:13px;margin-bottom:18px}.tab{flex:1;border:0;background:transparent;padding:11px 6px;border-radius:10px;color:#586777;font-weight:650;font-size:13px}.tab.active{background:white;color:var(--navy);box-shadow:0 2px 8px #10243a12}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-head h2{font-size:16px;margin:0}.small{font-size:12px;color:var(--muted)}.task-list{display:grid;gap:8px}.task{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:14px;padding:13px 12px;min-height:58px;box-shadow:0 2px 7px #18344b05}.task input{appearance:none;width:23px;height:23px;flex:0 0 23px;border:2px solid #b8c5d0;border-radius:7px;margin:0;display:grid;place-items:center}.task input:checked{background:var(--blue);border-color:var(--blue)}.task input:checked:after{content:"✓";color:white;font-weight:800;font-size:15px}.task label{font-size:14px;line-height:1.35;flex:1}.task.done label{text-decoration:line-through;color:#84909b}.time{font-size:11px;color:#7d8b98;white-space:nowrap}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}.day-row{display:flex;align-items:center;gap:12px}.day-pill{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-weight:800;font-size:13px}.day-info{flex:1}.day-info strong{display:block;font-size:14px}.day-info span{font-size:12px;color:var(--muted)}.day-focus{font-size:11px;color:var(--blue);font-weight:700}
+button{font:inherit;cursor:pointer}.action{border:1px solid var(--line);background:white;border-radius:11px;padding:10px 13px;color:var(--navy);font-weight:650;font-size:13px}.action.primary{background:var(--blue);border-color:var(--blue);color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.note{font-size:12px;line-height:1.5;color:var(--muted);background:#f0f5f9;border-radius:12px;padding:12px;margin-top:16px}.empty{text-align:center;color:var(--muted);padding:28px 10px}.hidden{display:none!important}footer{text-align:center;color:#8a96a2;font-size:11px;padding:22px}
+@media(min-width:600px){header{padding:32px max(24px,calc((100vw - 720px)/2)) 28px}main{padding-top:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">Minha Rotina · Fely</div><div aria-hidden="true">☀️</div></div>
+ <div class="date" id="todayDate"></div>
+ <div class="greeting">Um dia de cada vez.</div>
+ <div class="sub" id="dayFocus">Pequenos passos, com tranquilidade e intenção.</div>
+ <div class="progress-card"><div class="progress-row"><span>Progresso de hoje</span><strong id="percent">0%</strong></div><div class="track"><div class="fill" id="progressFill"></div></div><div class="progress-row" style="margin:9px 0 0;color:#e0edf7"><span id="count">0 de 0 actividades</span><span id="encouragement">Começa com calma</span></div></div>
+</header>
+<main>
+ <nav class="tabs" aria-label="Navegação"><button class="tab active" data-view="today">Hoje</button><button class="tab" data-view="week">Semana</button><button class="tab" data-view="history">Histórico</button></nav>
+ <section id="todayView">
+  <div class="section-head"><h2>As tuas actividades</h2><span class="small" id="todayLabel"></span></div>
+  <div id="todayTasks"></div>
+  <div class="actions"><button class="action" id="resetBtn">Reiniciar o dia</button><button class="action" id="addBtn">＋ Adicionar actividade</button></div>
+  <div class="note">A tua rotina é um guia, não uma obrigação. Se o dia mudar, ajusta as actividades sem culpa. As marcações ficam guardadas neste telemóvel.</div>
+ </section>
+ <section id="weekView" class="hidden">
+  <div class="section-head"><h2>Plano de segunda a domingo</h2><span class="small">Prioridade de cada dia</span></div>
+  <div id="weekList"></div>
+  <div class="note">Mantém os horários-base flexíveis. Aos sábados, dá prioridade à família. Aos domingos, privilegia a espiritualidade, a congregação e o descanso.</div>
+ </section>
+ <section id="historyView" class="hidden">
+  <div class="section-head"><h2>Registo dos últimos dias</h2><span class="small">Neste dispositivo</span></div>
+  <div id="historyList"></div>
+  <div class="actions"><button class="action" id="clearHistoryBtn">Apagar histórico</button></div>
+  <div class="note">O histórico é privado e fica guardado apenas no armazenamento deste navegador. Se limpares os dados do navegador ou mudares de telemóvel, poderás perdê-lo.</div>
+ </section>
+</main>
+<footer>Feita para uma vida mais equilibrada · Minha Rotina — Fely</footer>
+<script>
+const weekPlan=[
+ {day:"Segunda-feira",short:"SEG",focus:"Organização",desc:"Planear a semana, metas e compromissos."},
+ {day:"Terça-feira",short:"TER",focus:"Negócios",desc:"Prospecção, clientes e propostas comerciais."},
+ {day:"Quarta-feira",short:"QUA",focus:"Aprendizagem",desc:"Estudar marketing, vendas e ferramentas digitais."},
+ {day:"Quinta-feira",short:"QUI",focus:"Execução comercial",desc:"Acompanhar contactos e concluir trabalhos."},
+ {day:"Sexta-feira",short:"SEX",focus:"Avaliação",desc:"Rever resultados, receitas, despesas e pendências."},
+ {day:"Sábado",short:"SÁB",focus:"Família",desc:"Convívio, vida pessoal e, se necessário, pouco trabalho."},
+ {day:"Domingo",short:"DOM",focus:"Espiritualidade e descanso",desc:"Actividades espirituais, congregação, família e recuperação."}
+];
+const common=[
+ {group:"Manhã · 06h00–08h00",items:[["Acordar às 06h00","06h00"],["Fazer oração e reflexão espiritual","06h25"],["Fazer caminhada de 20 a 30 minutos","06h50"],["Tomar banho e pequeno-almoço","07h25"],["Dar atenção à família e organizar o dia","07h50"]]},
+ {group:"Trabalho · 08h00–12h00",items:[["Definir as três prioridades do dia","08h00"],["Trabalhar na tarefa principal do negócio","08h30"],["Fazer uma pausa e descansar os olhos","10h00"],["Procurar clientes ou acompanhar contactos","10h15"],["Estudar ou avançar um projecto","11h30"]]},
+ {group:"Almoço e tarde · 12h00–17h00",items:[["Almoçar com tranquilidade","12h30"],["Descansar um pouco","13h30"],["Atender clientes ou executar projectos","14h00"],["Fazer uma pausa","16h00"],["Resolver tarefas pessoais ou pendências","16h15"]]},
+ {group:"Fim do dia · 17h00–22h00",items:[["Ter tempo para a família e vida pessoal","17h30"],["Jantar e conviver com a família","19h00"],["Fazer leitura, oração ou reflexão","20h00"],["Preparar as prioridades de amanhã","20h30"],["Reduzir o uso do telemóvel e preparar o sono","21h30"],["Dormir às 22h00","22h00"]]}
+];
+const weekend=[
+ {group:"Manhã · 06h00–09h00",items:[["Acordar às 06h00","06h00"],["Fazer oração e reflexão espiritual","06h20"],["Fazer caminhada tranquila","06h45"],["Tomar banho e pequeno-almoço","07h30"],["Organizar o dia com calma","08h00"]]},
+ {group:"Dia · 09h00–18h00",items:[["Dedicar tempo de qualidade à família","09h00"],["Realizar actividades pessoais ou familiares","10h00"],["Almoçar e descansar","12h30"],["Participar nas actividades espirituais ou convívio","14h00"],["Se necessário, reservar até 1 hora para uma tarefa urgente","16h30"]]},
+ {group:"Noite · 18h00–22h00",items:[["Jantar e estar com a família","19h00"],["Fazer leitura ou reflexão espiritual","20h00"],["Preparar a semana, sem pressa","20h30"],["Desacelerar e preparar o sono","21h30"],["Dormir às 22h00","22h00"]]}
+];
+const sunday=[
+ {group:"Manhã · 06h00–09h00",items:[["Acordar às 06h00","06h00"],["Fazer oração e leitura bíblica","06h15"],["Tomar pequeno-almoço e preparar-se","07h00"],["Participar nas actividades espirituais e da congregação","Conforme o programa"]]},
+ {group:"Tarde · 12h00–18h00",items:[["Almoçar com tranquilidade","12h30"],["Estar com a família","14h00"],["Descansar e recuperar energias","15h30"],["Evitar tarefas comerciais não urgentes","Durante a tarde"]]},
+ {group:"Noite · 18h00–22h00",items:[["Jantar e conviver com a família","19h00"],["Reflectir sobre a semana e agradecer","20h00"],["Preparar apenas o essencial para segunda-feira","20h30"],["Desacelerar e dormir às 22h00","21h30"]]}
+];
+const dayKey=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Luanda",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const dayIndex=()=>Number(new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Luanda",weekday:"n"}).format(new Date()))-1;
+const storageKey="minha-rotina-fely-v1";
+let store=JSON.parse(localStorage.getItem(storageKey)||'{"days":{},"history":[]}');
+function save(){localStorage.setItem(storageKey,JSON.stringify(store))}
+function baseTasks(){const d=dayIndex();const groups=d===6?sunday:d===5?weekend:common;return groups.flatMap(g=>g.items.map(([title,time])=>({id:title+"|"+time,title,time,group:g.group})))}
+function getDay(){const key=dayKey();if(!store.days[key])store.days[key]={done:[],custom:[]};return store.days[key]}
+function allTasks(){const d=getDay();return [...baseTasks(),...d.custom.map((t)=>({...t,group:"As minhas actividades"}))]}
+function renderToday(){
+ const d=getDay(),tasks=allTasks(),done=tasks.filter(t=>d.done.includes(t.id)).length,pct=tasks.length?Math.round(done/tasks.length*100):0;
+ const date=new Intl.DateTimeFormat("pt-PT",{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Luanda"}).format(new Date());
+ document.getElementById("todayDate").textContent=date.charAt(0).toUpperCase()+date.slice(1);
+ document.getElementById("todayLabel").textContent=weekPlan[dayIndex()].short;
+ document.getElementById("dayFocus").textContent="Prioridade de hoje: "+weekPlan[dayIndex()].focus+". Faz o que for possível, sem pressão.";
+ document.getElementById("percent").textContent=pct+"%";document.getElementById("progressFill").style.width=pct+"%";
+ document.getElementById("count").textContent=done+" de "+tasks.length+" actividades";
+ document.getElementById("encouragement").textContent=pct===100?"Dia concluído":pct>=50?"Bom progresso":pct>0?"Continua ao teu ritmo":"Começa com calma";
+ const root=document.getElementById("todayTasks");root.innerHTML="";
+ let last="";
+ tasks.forEach(t=>{if(t.group!==last){last=t.group;const h=document.createElement("div");h.className="section-head";h.innerHTML="<h2>"+last+"</h2>";root.appendChild(h)}
+ const row=document.createElement("div");row.className="task"+(d.done.includes(t.id)?" done":"");
+ const cb=document.createElement("input");cb.type="checkbox";cb.checked=d.done.includes(t.id);cb.id="task-"+btoa(unescape(encodeURIComponent(t.id))).replace(/=/g,"");
+ const label=document.createElement("label");label.htmlFor=cb.id;label.textContent=t.title;
+ const time=document.createElement("span");time.className="time";time.textContent=t.time;
+ cb.addEventListener("change",()=>{const current=getDay();if(cb.checked){if(!current.done.includes(t.id))current.done.push(t.id)}else current.done=current.done.filter(x=>x!==t.id);save();renderToday();renderHistory()});
+ row.append(cb,label,time);root.appendChild(row);
+ });
+}
+function renderWeek(){const root=document.getElementById("weekList");root.innerHTML="";weekPlan.forEach((d,i)=>{const el=document.createElement("div");el.className="card";el.innerHTML='<div class="day-row"><div class="day-pill">'+d.short+'</div><div class="day-info"><strong>'+d.day+'</strong><span>'+d.desc+'</span></div><div class="day-focus">'+d.focus+'</div></div>';root.appendChild(el)})}
+function renderHistory(){const root=document.getElementById("historyList");root.innerHTML="";const keys=Object.keys(store.days).sort().reverse().slice(0,14);if(!keys.length){root.innerHTML='<div class="empty">Ainda não existem registos. As tuas actividades concluídas aparecerão aqui.</div>';return}keys.forEach(k=>{const record=store.days[k],total=baseTasksFor(k).length+(record.custom||[]).length,done=(record.done||[]).length,pct=total?Math.round(done/total*100):0;const el=document.createElement("div");el.className="card";const dt=new Date(k+"T12:00:00");const label=new Intl.DateTimeFormat("pt-PT",{weekday:"long",day:"numeric",month:"short"}).format(dt);el.innerHTML='<div class="day-row"><div class="day-info"><strong>'+label+'</strong><span>'+done+' de '+total+' actividades concluídas</span></div><strong>'+pct+'%</strong></div><div class="track" style="background:#e8eef3;margin-top:12px"><div class="fill" style="width:'+pct+'%;background:#1769aa"></div></div>';root.appendChild(el)})}
+function baseTasksFor(k){const [y,m,d]=k.split("-").map(Number);const idx=new Date(Date.UTC(y,m-1,d)).getUTCDay();const groups=idx===0?sunday:idx===6?weekend:common;return groups.flatMap(g=>g.items.map(([title,time])=>({id:title+"|"+time})))}
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));["today","week","history"].forEach(v=>document.getElementById(v+"View").classList.toggle("hidden",v!==btn.dataset.view));if(btn.dataset.view==="history")renderHistory()}));
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Queres desmarcar todas as actividades de hoje?")){getDay().done=[];save();renderToday();renderHistory()}});
+document.getElementById("addBtn").addEventListener("click",()=>{const title=prompt("Que actividade queres acrescentar?");if(title&&title.trim()){const t={id:"custom-"+Date.now(),title:title.trim(),time:"Flexível"};getDay().custom.push(t);save();renderToday()}});
+document.getElementById("clearHistoryBtn").addEventListener("click",()=>{if(confirm("Apagar todo o histórico guardado neste telemóvel?")){store.days={};save();renderToday();renderHistory()}});
+renderToday();renderWeek();renderHistory();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
