@@ -76,7 +76,7 @@ const sunday=[
  {group:"Noite · 18h00–22h00",items:[["Jantar e conviver com a família","19h00"],["Reflectir sobre a semana e agradecer","20h00"],["Preparar apenas o essencial para segunda-feira","20h30"],["Desacelerar e dormir às 22h00","21h30"]]}
 ];
 const dayKey=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Luanda",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-const dayIndex=()=>Number(new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Luanda",weekday:"n"}).format(new Date()))-1;
+const dayIndex=()=>{const w=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Luanda",weekday:"short"}).format(new Date());return (["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(w)+6)%7};
 const storageKey="minha-rotina-fely-v1";
 let store=JSON.parse(localStorage.getItem(storageKey)||'{"days":{},"history":[]}');
 function save(){localStorage.setItem(storageKey,JSON.stringify(store))}
