@@ -51,32 +51,30 @@ button{font:inherit;cursor:pointer}.action{border:1px solid var(--line);backgrou
 <footer>Feita para uma vida mais equilibrada · Minha Rotina — Fely</footer>
 <script>
 const weekPlan=[
- {day:"Segunda-feira",short:"SEG",focus:"Organização",desc:"Planear a semana, metas e compromissos."},
- {day:"Terça-feira",short:"TER",focus:"Negócios",desc:"Prospecção, clientes e propostas comerciais."},
- {day:"Quarta-feira",short:"QUA",focus:"Aprendizagem",desc:"Estudar marketing, vendas e ferramentas digitais."},
- {day:"Quinta-feira",short:"QUI",focus:"Execução comercial",desc:"Acompanhar contactos e concluir trabalhos."},
- {day:"Sexta-feira",short:"SEX",focus:"Avaliação",desc:"Rever resultados, receitas, despesas e pendências."},
- {day:"Sábado",short:"SÁB",focus:"Família",desc:"Convívio, vida pessoal e, se necessário, pouco trabalho."},
- {day:"Domingo",short:"DOM",focus:"Espiritualidade e descanso",desc:"Actividades espirituais, congregação, família e recuperação."}
+ {day:"Segunda-feira",short:"SEG",focus:"Academy e organização",desc:"Leitura e Escrita, gestão de alunos e preparação pedagógica."},
+ {day:"Terça-feira",short:"TER",focus:"Pregação e reunião",desc:"Serviço de campo às 09h00; reunião congregacional às 19h00."},
+ {day:"Quarta-feira",short:"QUA",focus:"Academy e Soluções Digitais",desc:"Explicações, acompanhamento e trabalho comercial."},
+ {day:"Quinta-feira",short:"QUI",focus:"Pregação e Academy",desc:"Serviço de campo às 09h00 e actividades pedagógicas."},
+ {day:"Sexta-feira",short:"SEX",focus:"Gestão e avaliação",desc:"Controlo financeiro, alunos, divulgação e balanço semanal."},
+ {day:"Sábado",short:"SÁB",focus:"Formações da Academy",desc:"Matemática, Pedagogia Geral e Marketing Digital."},
+ {day:"Domingo",short:"DOM",focus:"Família e espiritualidade",desc:"Serviço de campo, pregação em família e reunião congregacional."}
 ];
 const common=[
- {group:"Manhã · 06h00–08h00",items:[["Acordar às 06h00","06h00"],["Fazer oração e reflexão espiritual","06h25"],["Fazer caminhada de 20 a 30 minutos","06h50"],["Tomar banho e pequeno-almoço","07h25"],["Dar atenção à família e organizar o dia","07h50"]]},
- {group:"Trabalho · 08h00–12h00",items:[["Definir as três prioridades do dia","08h00"],["Trabalhar na tarefa principal do negócio","08h30"],["Fazer uma pausa e descansar os olhos","10h00"],["Procurar clientes ou acompanhar contactos","10h15"],["Estudar ou avançar um projecto","11h30"]]},
- {group:"Almoço e tarde · 12h00–17h00",items:[["Almoçar com tranquilidade","12h30"],["Descansar um pouco","13h30"],["Atender clientes ou executar projectos","14h00"],["Fazer uma pausa","16h00"],["Resolver tarefas pessoais ou pendências","16h15"]]},
- {group:"Fim do dia · 17h00–22h00",items:[["Ter tempo para a família e vida pessoal","17h30"],["Jantar e conviver com a família","19h00"],["Fazer leitura, oração ou reflexão","20h00"],["Preparar as prioridades de amanhã","20h30"],["Reduzir o uso do telemóvel e preparar o sono","21h30"],["Dormir às 22h00","22h00"]]}
+ {group:"Início do dia · 06h00–08h30",items:[["Acordar, higiene e oração","06h00"],["Caminhada e pequeno-almoço","06h20"],["Leitura e Escrita — Adultos (se estiveres a leccionar)","07h00–08h30"]]},
+ {group:"Manhã · Academy e pregação",items:[["Reunião de serviço de campo (terça e quinta)","09h00–09h10"],["Pregação (terça e quinta)","09h10–10h40"],["Pausa, deslocação e acompanhamento da Academy","10h40–11h00"],["Matrículas, propinas, presenças e acompanhamento","11h00–12h00"]]},
+ {group:"Almoço e tarde · 12h00–17h00",items:[["Almoço e descanso","12h00–13h30"],["Leitura e Escrita — Crianças (se estiveres a leccionar)","14h00–16h00"],["Preparação de aulas e gestão pedagógica","16h00–17h00"]]},
+ {group:"Final do dia · Família e trabalho",items:[["Família, tarefas pessoais e jantar","17h00–19h00"],["Soluções Digitais: clientes, prospecção e projectos","19h00–20h15"],["Reflexão espiritual e preparação do dia seguinte","20h15–21h00"],["Desacelerar e dormir às 22h00","21h00–22h00"]]}
 ];
 const weekend=[
- {group:"Manhã · 06h00–09h00",items:[["Acordar às 06h00","06h00"],["Fazer oração e reflexão espiritual","06h20"],["Fazer caminhada tranquila","06h45"],["Tomar banho e pequeno-almoço","07h30"],["Organizar o dia com calma","08h00"]]},
- {group:"Dia · 09h00–18h00",items:[["Dedicar tempo de qualidade à família","09h00"],["Realizar actividades pessoais ou familiares","10h00"],["Almoçar e descansar","12h30"],["Participar nas actividades espirituais ou convívio","14h00"],["Se necessário, reservar até 1 hora para uma tarefa urgente","16h30"]]},
- {group:"Noite · 18h00–22h00",items:[["Jantar e estar com a família","19h00"],["Fazer leitura ou reflexão espiritual","20h00"],["Preparar a semana, sem pressa","20h30"],["Desacelerar e preparar o sono","21h30"],["Dormir às 22h00","22h00"]]}
+ {group:"Preparação · 06h00–08h00",items:[["Acordar, oração e higiene","06h00"],["Pequeno-almoço e preparação das aulas","07h00"]]},
+ {group:"Formações da Academy · 08h00–16h00",items:[["Matemática — Base ao Avançado (tu)","08h00–10h00"],["Gestão de Empresas — Grupo 1 (outro formador)","08h00–10h00"],["Gestão de Empresas — Grupo 2 (outro formador)","10h00–12h00"],["Pedagogia Geral (tu)","12h00–14h00"],["Marketing Digital (tu)","14h00–16h00"],["Registar presenças e acompanhar formandos","16h00–16h30"]]},
+ {group:"Fim do dia · 16h30–22h00",items:[["Família, descanso e jantar","16h30–20h00"],["Preparar o dia seguinte sem prolongar o trabalho","20h00–20h30"],["Desacelerar e dormir às 22h00","21h00–22h00"]]}
 ];
 const sunday=[
- {group:"Manhã · 06h00–09h00",items:[["Acordar às 06h00","06h00"],["Fazer oração e leitura bíblica","06h15"],["Tomar pequeno-almoço e preparar-se","07h00"],["Participar nas actividades espirituais e da congregação","Conforme o programa"]]},
- {group:"Tarde · 12h00–18h00",items:[["Almoçar com tranquilidade","12h30"],["Estar com a família","14h00"],["Descansar e recuperar energias","15h30"],["Evitar tarefas comerciais não urgentes","Durante a tarde"]]},
- {group:"Noite · 18h00–22h00",items:[["Jantar e conviver com a família","19h00"],["Reflectir sobre a semana e agradecer","20h00"],["Preparar apenas o essencial para segunda-feira","20h30"],["Desacelerar e dormir às 22h00","21h30"]]}
+ {group:"Manhã · Serviço de campo e congregação",items:[["Preparação pessoal e familiar","08h00–08h50"],["Reunião de serviço de campo","09h00–09h10"],["Pregação com a família","09h10–10h15"],["Pausa e deslocação para a reunião","10h15–10h30"],["Reunião congregacional","10h30–13h00"]]},
+ {group:"Tarde · Família e recuperação",items:[["Almoço com a família","13h00–14h00"],["Descanso e tempo de qualidade com a família","14h00–17h00"],["Rever a semana e preparar a segunda-feira","17h00–17h30"]]},
+ {group:"Noite · Espiritualidade e sono",items:[["Jantar e convívio familiar","19h00"],["Leitura, oração e reflexão","20h00"],["Desacelerar e dormir às 22h00","21h00–22h00"]]}
 ];
-const dayKey=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Luanda",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-const dayIndex=()=>{const w=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Luanda",weekday:"short"}).format(new Date());return (["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(w)+6)%7};
 const storageKey="minha-rotina-fely-v1";
 let store=JSON.parse(localStorage.getItem(storageKey)||'{"days":{},"history":[]}');
 function save(){localStorage.setItem(storageKey,JSON.stringify(store))}
