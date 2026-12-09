@@ -1,0 +1,11 @@
+{
+  "name": "Minha Rotina — Fely",
+  "short_name": "Minha Rotina",
+  "description": "Checklist pessoal de família, espiritualidade, saúde, descanso e negócios.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#10243a",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
