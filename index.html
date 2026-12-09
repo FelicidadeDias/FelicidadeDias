@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer}.action{border:1px solid var(--line);backgrou
  <section id="todayView">
   <div class="section-head"><h2>As tuas actividades</h2><span class="small" id="todayLabel"></span></div>
   <div id="todayTasks"></div>
-  <div class="actions"><button class="action" id="resetBtn">Reiniciar o dia</button><button class="action" id="addBtn">＋ Adicionar actividade</button></div>
+  <div class="actions"><button class="action primary" id="installBtn">Instalar aplicação</button><button class="action" id="resetBtn">Reiniciar o dia</button><button class="action" id="addBtn">＋ Adicionar actividade</button></div>
   <div class="note">A tua rotina é um guia, não uma obrigação. Se o dia mudar, ajusta as actividades sem culpa. As marcações ficam guardadas neste telemóvel.</div>
  </section>
  <section id="weekView" class="hidden">
@@ -57,7 +57,7 @@ const weekPlan=[
  {day:"Quinta-feira",short:"QUI",focus:"Pregação e Academy",desc:"Serviço de campo às 09h00 e actividades pedagógicas."},
  {day:"Sexta-feira",short:"SEX",focus:"Gestão e avaliação",desc:"Controlo financeiro, alunos, divulgação e balanço semanal."},
  {day:"Sábado",short:"SÁB",focus:"Formações da Academy",desc:"Matemática, Pedagogia Geral e Marketing Digital."},
- {day:"Domingo",short:"DOM",focus:"Família e espiritualidade",desc:"Serviço de campo, pregação em família e reunião congregacional."}
+ {day:"Domingo",short:"DOM",focus:"Academy e reunião congregacional",desc:"Matemática, reunião congregacional, Pedagogia Geral e Marketing Digital."}
 ];
 function luandaParts(date=new Date()){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Luanda",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);return Object.fromEntries(parts.filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));}
 function dayIndex(){const p=luandaParts();return new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day))).getUTCDay();}
@@ -135,7 +135,7 @@ function renderWeek(){
     line.append(name,hour);el.appendChild(line);
    });
   });
-  if(i===6){const note=document.createElement("div");note.className="note";note.textContent="Atenção: as formações da Academy que coincidam com a pregação e a reunião de domingo devem ficar a cargo de outro formador ou ser reorganizadas. Não estão incluídas como aulas a leccionar por ti.";el.appendChild(note);}
+  
   root.appendChild(el);
  });
 }
@@ -145,7 +145,22 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
 document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Queres desmarcar todas as actividades de hoje?")){getDay().done=[];save();renderToday();renderHistory()}});
 document.getElementById("addBtn").addEventListener("click",()=>{const title=prompt("Que actividade queres acrescentar?");if(title&&title.trim()){const t={id:"custom-"+Date.now(),title:title.trim(),time:"Flexível"};getDay().custom.push(t);save();renderToday()}});
 document.getElementById("clearHistoryBtn").addEventListener("click",()=>{if(confirm("Apagar todo o histórico guardado neste telemóvel?")){store.days={};save();renderToday();renderHistory()}});
-renderToday();renderWeek();renderHistory();
+
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.textContent="Instalar aplicação";});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;installButton.textContent="Aplicação instalada";installButton.disabled=true;});
+installButton.addEventListener("click",async()=>{
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  if(choice&&choice.outcome==="accepted"){installButton.textContent="A instalar…";}
+  deferredInstallPrompt=null;
+ }else{
+  alert("Para instalar no Android: abre esta página no Google Chrome, toca no menu ⋮ e escolhe 'Instalar aplicação' ou 'Adicionar ao ecrã inicial'. Se a opção não aparecer, aguarda a publicação da actualização e volta a abrir a página.");
+ }
+});
+\nrenderToday();renderWeek();renderHistory();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
