@@ -59,6 +59,9 @@ const weekPlan=[
  {day:"Sábado",short:"SÁB",focus:"Formações da Academy",desc:"Matemática, Pedagogia Geral e Marketing Digital."},
  {day:"Domingo",short:"DOM",focus:"Família e espiritualidade",desc:"Serviço de campo, pregação em família e reunião congregacional."}
 ];
+function luandaParts(date=new Date()){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Luanda",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);return Object.fromEntries(parts.filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));}
+function dayIndex(){const p=luandaParts();return new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day))).getUTCDay();}
+function dayKey(){const p=luandaParts();return p.year+"-"+p.month+"-"+p.day;}
 const common=[
  {group:"Início do dia · 06h00–08h30",items:[["Acordar, higiene e oração","06h00"],["Caminhada e pequeno-almoço","06h20"],["Leitura e Escrita — Adultos (se estiveres a leccionar)","07h00–08h30"]]},
  {group:"Manhã · Academy e pregação",items:[["Reunião de serviço de campo (terça e quinta)","09h00–09h10"],["Pregação (terça e quinta) — após a reunião de serviço de campo","09h10–11h00"],["Pausa, deslocação e acompanhamento da Academy","10h40–11h00"],["Matrículas, propinas, presenças e acompanhamento","11h00–12h00"]]},
@@ -101,7 +104,41 @@ function renderToday(){
  row.append(cb,label,time);root.appendChild(row);
  });
 }
-function renderWeek(){const root=document.getElementById("weekList");root.innerHTML="";weekPlan.forEach((d,i)=>{const el=document.createElement("div");el.className="card";el.innerHTML='<div class="day-row"><div class="day-pill">'+d.short+'</div><div class="day-info"><strong>'+d.day+'</strong><span>'+d.desc+'</span></div><div class="day-focus">'+d.focus+'</div></div>';root.appendChild(el)})}
+function tasksForDay(i){
+ if(i===0||i===1||i===2||i===3||i===4){
+  const groups=common.map(g=>({group:g.group,items:g.items.filter(([title])=>{
+   if(i!==1&&i!==3&&(title.includes("reunião de serviço de campo")||title.startsWith("Pregação (terça e quinta)")))return false;
+   if(i===1&&title.startsWith("Soluções Digitais"))return false;
+   return true;
+  })}));
+  if(i===1)groups.push({group:"Noite · Compromisso congregacional",items:[["Reunião congregacional","19h00–21h00"]]});
+  return groups;
+ }
+ if(i===5)return weekend;
+ return sunday;
+}
+function renderWeek(){
+ const root=document.getElementById("weekList");root.innerHTML="";
+ weekPlan.forEach((d,i)=>{
+  const el=document.createElement("div");el.className="card";
+  const head=document.createElement("div");head.className="day-row";
+  head.innerHTML='<div class="day-pill">'+d.short+'</div><div class="day-info"><strong>'+d.day+'</strong><span>'+d.desc+'</span></div>';
+  const focus=document.createElement("div");focus.className="day-focus";focus.textContent=d.focus;head.appendChild(focus);el.appendChild(head);
+  tasksForDay(i).forEach(g=>{
+   if(!g.items.length)return;
+   const h=document.createElement("div");h.className="section-head";h.style.margin="15px 0 7px";
+   const ht=document.createElement("h2");ht.textContent=g.group;h.appendChild(ht);el.appendChild(h);
+   g.items.forEach(([title,time])=>{
+    const line=document.createElement("div");line.style.cssText="display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-top:1px solid #edf1f4;font-size:12px;line-height:1.4";
+    const name=document.createElement("span");name.textContent=title;
+    const hour=document.createElement("strong");hour.style.cssText="white-space:nowrap;color:#1769aa;font-size:11px";hour.textContent=time;
+    line.append(name,hour);el.appendChild(line);
+   });
+  });
+  if(i===6){const note=document.createElement("div");note.className="note";note.textContent="Atenção: as formações da Academy que coincidam com a pregação e a reunião de domingo devem ficar a cargo de outro formador ou ser reorganizadas. Não estão incluídas como aulas a leccionar por ti.";el.appendChild(note);}
+  root.appendChild(el);
+ });
+}
 function renderHistory(){const root=document.getElementById("historyList");root.innerHTML="";const keys=Object.keys(store.days).sort().reverse().slice(0,14);if(!keys.length){root.innerHTML='<div class="empty">Ainda não existem registos. As tuas actividades concluídas aparecerão aqui.</div>';return}keys.forEach(k=>{const record=store.days[k],total=baseTasksFor(k).length+(record.custom||[]).length,done=(record.done||[]).length,pct=total?Math.round(done/total*100):0;const el=document.createElement("div");el.className="card";const dt=new Date(k+"T12:00:00");const label=new Intl.DateTimeFormat("pt-PT",{weekday:"long",day:"numeric",month:"short"}).format(dt);el.innerHTML='<div class="day-row"><div class="day-info"><strong>'+label+'</strong><span>'+done+' de '+total+' actividades concluídas</span></div><strong>'+pct+'%</strong></div><div class="track" style="background:#e8eef3;margin-top:12px"><div class="fill" style="width:'+pct+'%;background:#1769aa"></div></div>';root.appendChild(el)})}
 function baseTasksFor(k){const [y,m,d]=k.split("-").map(Number);const idx=new Date(Date.UTC(y,m-1,d)).getUTCDay();const groups=idx===0?sunday:idx===6?weekend:common;return groups.flatMap(g=>g.items.map(([title,time])=>({id:title+"|"+time})))}
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));["today","week","history"].forEach(v=>document.getElementById(v+"View").classList.toggle("hidden",v!==btn.dataset.view));if(btn.dataset.view==="history")renderHistory()}));
