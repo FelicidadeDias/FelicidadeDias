@@ -74,9 +74,10 @@ const weekend=[
  {group:"Fim do dia · 16h30–22h00",items:[["Família, descanso e jantar","16h30–20h00"],["Preparar o dia seguinte sem prolongar o trabalho","20h00–20h30"],["Desacelerar e dormir às 22h00","21h00–22h00"]]}
 ];
 const sunday=[
- {group:"Manhã · Serviço de campo e congregação",items:[["Preparação pessoal e familiar","08h00–08h50"],["Reunião de serviço de campo","09h00–09h10"],["Pregação com a família","09h10–10h15"],["Pausa e deslocação para a reunião","10h15–10h30"],["Reunião congregacional","10h30–13h00"]]},
- {group:"Tarde · Família e recuperação",items:[["Almoço com a família","13h00–14h00"],["Descanso e tempo de qualidade com a família","14h00–17h00"],["Rever a semana e preparar a segunda-feira","17h00–17h30"]]},
- {group:"Noite · Espiritualidade e sono",items:[["Jantar e convívio familiar","19h00"],["Leitura, oração e reflexão","20h00"],["Desacelerar e dormir às 22h00","21h00–22h00"]]}
+ {group:"Preparação · 06h00–08h00",items:[["Acordar, higiene e oração","06h00"],["Pequeno-almoço e preparação das aulas","07h00"]]},
+ {group:"Manhã · Formação e reunião congregacional",items:[["Matemática — Base ao Avançado (tu)","08h00–10h00"],["Pausa e deslocação para a reunião","10h00–10h30"],["Reunião congregacional","10h30–12h15"]]},
+ {group:"Tarde · Formações da Academy",items:[["Pedagogia Geral (tu)","12h30–14h30"],["Marketing Digital (tu)","14h30–16h30"],["Registar presenças e acompanhar formandos","16h30–17h00"]]},
+ {group:"Fim do dia · Família e descanso",items:[["Almoço tardio e tempo com a família","17h00–18h30"],["Jantar e convívio familiar","19h00"],["Leitura, oração e reflexão","20h00"],["Desacelerar e dormir às 22h00","21h00–22h00"]]}
 ];
 const storageKey="minha-rotina-fely-v1";
 let store=JSON.parse(localStorage.getItem(storageKey)||'{"days":{},"history":[]}');
