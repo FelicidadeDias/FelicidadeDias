@@ -78,7 +78,7 @@ const sunday=[
 const storageKey="minha-rotina-fely-v1";
 let store=JSON.parse(localStorage.getItem(storageKey)||'{"days":{},"history":[]}');
 function save(){localStorage.setItem(storageKey,JSON.stringify(store))}
-function baseTasks(){const d=dayIndex();const groups=d===6?sunday:d===5?weekend:common;return groups.flatMap(g=>g.items.map(([title,time])=>({id:title+"|"+time,title,time,group:g.group})))}
+function baseTasks(){const d=dayIndex();const groups=d===6?sunday:d===5?weekend:common;let tasks=groups.flatMap(g=>g.items.map(([title,time])=>({id:title+"|"+time,title,time,group:g.group})));if(d!==1&&d!==3)tasks=tasks.filter(t=>!t.title.includes("reunião de serviço de campo")&&!t.title.includes("Pregação (terça e quinta)"));if(d===1){tasks=tasks.filter(t=>!t.title.startsWith("Soluções Digitais"));tasks.push({id:"Reunião congregacional|19h00–21h00",title:"Reunião congregacional",time:"19h00–21h00",group:"Compromisso espiritual"});}return tasks}
 function getDay(){const key=dayKey();if(!store.days[key])store.days[key]={done:[],custom:[]};return store.days[key]}
 function allTasks(){const d=getDay();return [...baseTasks(),...d.custom.map((t)=>({...t,group:"As minhas actividades"}))]}
 function renderToday(){
